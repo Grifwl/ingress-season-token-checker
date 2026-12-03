@@ -1,4 +1,5 @@
 import { todayIso } from "../engine/dates";
+import { argo } from "./argo";
 import { cygnus } from "./cygnus";
 import type { SeriesConfig } from "./types";
 
@@ -6,7 +7,7 @@ import type { SeriesConfig } from "./types";
  * Registry of every supported series, newest first. Adding a series means
  * writing its config file and appending it here.
  */
-export const allSeries: SeriesConfig[] = [cygnus];
+export const allSeries: SeriesConfig[] = [argo, cygnus];
 
 /**
  * Look up a series by its URL slug.
