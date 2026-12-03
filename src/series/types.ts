@@ -67,6 +67,14 @@ export interface DailyBountyConfig {
    * price change never alters the figures of past series.
    */
   unlockPricing?: UnlockPricing;
+  /**
+   * Whether the paid bounties are still unconfirmed for this series. A config
+   * is usually written before its season starts, when it cannot be known yet
+   * whether they exist, grant season tokens or keep their prices, so they are
+   * copied from the previous series and the page says so. Remove the flag
+   * once they are confirmed in the game.
+   */
+  paidProvisional?: boolean;
 }
 
 /** A purchase that unlocks the paid daily bounties for some days. */

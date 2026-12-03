@@ -55,7 +55,9 @@ Everything specific to a season lives in one config file:
    - daily bounty rewards (`dailyBounties`): how many are free
      (`freeCount`) and the prices of the paid ones (`unlockPricing`: unlock
      packs in CMU, CMU store packages and the C.O.R.E. subscription). Prices
-     live in each series config so later changes never alter past series;
+     live in each series config so later changes never alter past series.
+     Set `paidProvisional` while the paid bounties are unconfirmed (they
+     only can be once the season starts): the page then shows a notice;
    - the events and their token rewards. There are three kinds:
      - `fixed`: all-or-nothing, e.g. a First Saturday check-in. Set
        `tokensGrantedLater` when the tokens arrive some time after the
