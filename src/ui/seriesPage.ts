@@ -164,10 +164,17 @@ export class SeriesPage {
           )}</p>
           <p class="note">${esc(t.costNote)}</p>`
         : "";
+    // Warn while the paid bounties are an assumption, so nobody takes them
+    // (or their prices) for granted.
+    const provisional =
+      b.freeCount < all && b.paidProvisional
+        ? `<div class="warnings"><p>⚠ ${esc(t.paidBountiesProvisional)}</p></div>`
+        : "";
     return `
       <div class="source">
         <h3>${esc(t.dailyBounties)}</h3>
         <p class="muted">${t.dailyBountiesInfo(b.relaxedCount)}</p>
+        ${provisional}
         ${paidInfo}
         ${tables}
       </div>`;

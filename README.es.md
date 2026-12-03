@@ -59,7 +59,9 @@ configuración:
      gratuitos (`freeCount`) y los precios de los de pago (`unlockPricing`:
      paquetes de desbloqueo en CMU, paquetes de CMU de la tienda y la
      suscripción C.O.R.E.). Los precios van en la configuración de cada serie
-     para que un cambio futuro no altere las series pasadas;
+     para que un cambio futuro no altere las series pasadas. Indica
+     `paidProvisional` mientras los de pago estén sin confirmar (solo se
+     puede una vez empezada la temporada): la página muestra un aviso;
    - los eventos y sus tokens. Hay tres tipos:
      - `fixed`: todo o nada, por ejemplo el check-in de un First Saturday.
        Indica `tokensGrantedLater` cuando los tokens llegan un tiempo

@@ -127,6 +127,9 @@ const en = {
     "the forecast calls that a <em>relaxed</em> day.",
   paidBountiesInfo: (from: number, to: number, packs: string) =>
     `Bounties ${from}–${to} have to be unlocked with CMU: ${packs}.`,
+  paidBountiesProvisional:
+    "Provisional: it is not confirmed that the paid bounties will stay in the store this season, nor that they " +
+    "will grant tokens. For now they are shown as in the previous season, with the same prices.",
   unlockPack: (days: number, cmu: string) => `${days} ${pl(days, "day", "days")} for ${cmu} CMU`,
   bountiesColumn: "Bounties",
   tokensPerDayColumn: "Tokens / day",
@@ -303,6 +306,9 @@ const es: Messages = {
     `Todos los días de la temporada. Los ${relaxed} primeros se suelen poder hacer desde casa; ` +
     "la previsión lo llama un día <em>relajado</em>.",
   paidBountiesInfo: (from, to, packs) => `Los bounties ${from}–${to} se desbloquean con CMU: ${packs}.`,
+  paidBountiesProvisional:
+    "Provisional: no está confirmado que los bounties de pago sigan en la tienda esta temporada ni que den " +
+    "tokens. Por ahora se muestran como en la temporada anterior, con los mismos precios.",
   unlockPack: (days, cmu) => `${days} ${pl(days, "día", "días")} por ${cmu} CMU`,
   bountiesColumn: "Bounties",
   tokensPerDayColumn: "Tokens / día",
