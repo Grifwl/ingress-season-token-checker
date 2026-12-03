@@ -5,6 +5,7 @@ import { bountyPlan, daysToReach, forecast, tokenStep } from "../src/engine/fore
 import { cmuStoreCents, paidDaysCost, unlockCmu } from "../src/engine/pricing";
 import { normalizeState } from "../src/engine/state";
 import { allSeries, currentSeries } from "../src/series";
+import { argo } from "../src/series/argo";
 import { cygnus } from "../src/series/cygnus";
 import { enforceAssignmentOrder, isDetailed } from "../src/engine/events";
 import { fmtSchedule } from "../src/ui/format";
@@ -37,6 +38,15 @@ describe("series configs", () => {
     expect(max("global-battles")).toBe(8000);
     expect(max("noise-floor")).toBe(2000);
     expect(max("crystal-horizon")).toBe(2000);
+  });
+
+  it("argo events add up to the announced maximums", () => {
+    const total = (category: string) =>
+      argo.events.filter((e) => e.category === category).reduce((sum, e) => sum + eventMaxTokens(e), 0);
+    expect(total("first-saturday")).toBe(4 * 2500);
+    expect(total("shard-storm")).toBe(3 * 2500);
+    expect(total("global-op")).toBe(2 * 7000);
+    expect(total("dispatch")).toBe(7 * 1500);
   });
 });
 
@@ -446,6 +456,11 @@ describe("currentSeries", () => {
   it("picks the newest series that has started", () => {
     expect(currentSeries(cygnus.startDate).id).toBe(cygnus.id);
     expect(currentSeries("2099-01-01").id).toBe(allSeries[0]!.id);
+  });
+
+  it("keeps a season current until the next one begins", () => {
+    expect(currentSeries("2026-12-31").id).toBe("cygnus");
+    expect(currentSeries("2027-01-01").id).toBe("argo");
   });
 
   it("falls back to the earliest series before any has started", () => {
