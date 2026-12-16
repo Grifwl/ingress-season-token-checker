@@ -160,6 +160,8 @@ const en = {
   closedAssignment: "Closed: the missing bounties can no longer be done.",
   detailedAssignment: (bounties: string, reward: string, required: number, n: number) =>
     `${bounties} + ${reward} on completing ${required} of ${n}`,
+  detailedAssignmentNoReward: (bounties: string, required: number, n: number) =>
+    `${bounties}; completed with ${required} of ${n}`,
   opaqueAssignment: (total: string) => `${total} in total`,
   noBountyDetails: "Per-bounty details not available.",
   lockedAssignment: "Locked until the previous assignment is completed.",
@@ -339,6 +341,8 @@ const es: Messages = {
   closedAssignment: "Cerrada: los bounties que faltaban ya no se pueden hacer.",
   detailedAssignment: (bounties, reward, required, n) =>
     `${bounties} + ${reward} al completar ${required} de ${n}`,
+  detailedAssignmentNoReward: (bounties, required, n) =>
+    `${bounties}; se completa con ${required} de ${n}`,
   opaqueAssignment: (total) => `${total} en total`,
   noBountyDetails: "Falta el detalle de cada bounty.",
   lockedAssignment: "Bloqueada hasta completar la asignación anterior.",
