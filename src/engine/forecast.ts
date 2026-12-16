@@ -31,15 +31,35 @@ export interface BountyPlan {
   paidCost: PaidDaysCost | null;
 }
 
+/**
+ * In-person events that grant the same tokens, and are therefore
+ * interchangeable: any `count` of the `available` ones close the same gap,
+ * whatever their category.
+ */
+export interface InPersonGroup {
+  /** Tokens every event of the group grants. */
+  tokens: number;
+  /** Events of the group that must be attended. */
+  count: number;
+  /** Events of the group still left to attend (not ruled out). */
+  available: number;
+  /**
+   * Categories the available events belong to, in config order, with how
+   * many events each one has in the group.
+   */
+  categories: { category: string; count: number }[];
+}
+
 /** Minimum in-person events needed to reach a tier at a given bounty rate. */
 export interface InPersonPlan {
   /** Daily bounties assumed for every remaining day. */
   bountiesPerDay: number;
   /**
-   * Events needed per category (empty when none are needed), or `null` when
-   * even attending every remaining in-person event is not enough.
+   * Events needed, grouped by the tokens they grant from the most to the
+   * least valuable (empty when none are needed), or `null` when even
+   * attending every remaining in-person event is not enough.
    */
-  needed: { category: string; count: number }[] | null;
+  needed: InPersonGroup[] | null;
   /**
    * Cost of unlocking the paid bounties every remaining day, when the rate
    * includes paid bounties and their prices are known.
@@ -524,12 +544,16 @@ export function daysToReach(input: DaysToReachInput): number | null {
  * that the tokens of attended events are eventually granted.
  *
  * Events are picked greedily from the most to the least valuable, which
- * minimises the number of trips needed.
+ * minimises the number of trips needed. Events that grant the same tokens
+ * are interchangeable, so they are grouped rather than picked one by one:
+ * picking them individually would turn the order they are listed in into
+ * an arbitrary mix of categories (e.g. "3 First Saturdays and 1 Shard
+ * Storm" when any 4 of them would do).
  *
  * @param target - Tokens to reach.
  * @param base - Current tokens plus future bounty tokens.
  * @param evaluations - Evaluated events.
- * @returns Count per category, or `null` when it cannot be reached.
+ * @returns Groups of events needed, or `null` when it cannot be reached.
  */
 export function inPersonNeeded(
   target: number,
@@ -542,13 +566,32 @@ export function inPersonNeeded(
   const certain = (e: EventEvaluation) => !e.event.inPerson || e.awaitingTokens;
   let total = base + open.filter(certain).reduce((s, e) => s + e.potential.min, 0);
 
-  const levers = open.filter((e) => !certain(e)).sort((a, b) => b.potential.min - a.potential.min);
-  const counts = new Map<string, number>();
-  for (const lever of levers) {
+  // Group the trips still to make by the tokens they grant. Map insertion
+  // order keeps the categories of each group in config order.
+  const byTokens = new Map<number, EventEvaluation[]>();
+  for (const lever of open.filter((e) => !certain(e))) {
+    const group = byTokens.get(lever.potential.min) ?? [];
+    group.push(lever);
+    byTokens.set(lever.potential.min, group);
+  }
+
+  // Same greedy approach as picking events one by one, most valuable first,
+  // but a whole group at a time: from the last group needed, only as many
+  // events as close the gap.
+  const needed: InPersonGroup[] = [];
+  for (const [tokens, events] of [...byTokens].sort((a, b) => b[0] - a[0])) {
     if (total >= target) break;
-    total += lever.potential.min;
-    counts.set(lever.event.category, (counts.get(lever.event.category) ?? 0) + 1);
+    const count = Math.min(events.length, Math.ceil((target - total) / tokens));
+    total += count * tokens;
+    const categories = new Map<string, number>();
+    for (const e of events) categories.set(e.event.category, (categories.get(e.event.category) ?? 0) + 1);
+    needed.push({
+      tokens,
+      count,
+      available: events.length,
+      categories: [...categories].map(([category, n]) => ({ category, count: n })),
+    });
   }
   if (total < target) return null;
-  return [...counts].map(([category, count]) => ({ category, count }));
+  return needed;
 }
