@@ -1,4 +1,4 @@
-import { oneDayEvents } from "./helpers";
+import { oneDayEvents, secondSundays } from "./helpers";
 import type { SeriesConfig } from "./types";
 
 /**
@@ -65,6 +65,7 @@ export const cygnus: SeriesConfig = {
   },
   categories: [
     { id: "first-saturday", label: "First Saturday", pluralLabel: "First Saturdays" },
+    { id: "second-sunday", label: "Second Sunday", pluralLabel: "Second Sundays" },
     { id: "shard-storm", label: "Shard Storm", pluralLabel: "Shard Storms" },
     {
       id: "global-op",
@@ -94,6 +95,15 @@ export const cygnus: SeriesConfig = {
         ["dec", "December", "diciembre", "2026-12-05"],
       ],
     ),
+
+    // Second Sundays: 4 bounties of 10 tokens each, any one of which
+    // completes the campaign. Not in the season announcement; seen in the
+    // game on 13 December.
+    ...secondSundays({ category: "second-sunday" }, [
+      ["oct", "October", "octubre", "2026-10-11"],
+      ["nov", "November", "noviembre", "2026-11-08"],
+      ["dec", "December", "diciembre", "2026-12-13"],
+    ]),
 
     // Shard Storms: three separate days, each one worth 2,500 tokens, but
     // only for agents attending in person.
