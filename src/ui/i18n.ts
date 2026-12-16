@@ -247,6 +247,11 @@ const en = {
   inPersonImpossible: "not reachable even attending every remaining in-person event.",
   inPersonNone: "no in-person event is needed.",
   inPersonNeeded: (list: string) => `attend at least ${list}.`,
+  inPersonGroupSome: (count: number, available: number, cats: string) =>
+    `<strong>${count} of the ${available}</strong> in-person events left (${cats})`,
+  inPersonGroupAll: (count: number, cats: string) => `<strong>all ${count}</strong> in-person events left (${cats})`,
+  inPersonGroupOnly: (cats: string) => `<strong>the only</strong> in-person event left (${cats})`,
+  inPersonGroupTokens: (tokens: string) => `, ${tokens} tokens each`,
   and: " and ",
   notDecided: "Not decided yet",
 
@@ -425,6 +430,11 @@ const es: Messages = {
   inPersonImpossible: "no llegas ni asistiendo a todos los eventos presenciales que quedan.",
   inPersonNone: "no necesitas ningún evento presencial.",
   inPersonNeeded: (list) => `tienes que asistir como mínimo a ${list}.`,
+  inPersonGroupSome: (count, available, cats) =>
+    `<strong>${count} de los ${available}</strong> eventos presenciales que quedan (${cats})`,
+  inPersonGroupAll: (count, cats) => `<strong>los ${count}</strong> eventos presenciales que quedan (${cats})`,
+  inPersonGroupOnly: (cats) => `<strong>el único</strong> evento presencial que queda (${cats})`,
+  inPersonGroupTokens: (tokens) => `, ${tokens} tokens cada uno`,
   and: " y ",
   notDecided: "Sin decidir",
 

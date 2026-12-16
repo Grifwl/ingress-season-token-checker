@@ -325,6 +325,26 @@ describe("forecast", () => {
     expect(gold.bountyPlan.pessimistic.fullDays).toBeNull();
   });
 
+  it("groups in-person events that grant the same tokens", () => {
+    // Every Argo First Saturday and Shard Storm grants 2,500 tokens, so the
+    // events needed are any of them, not a fixed mix of categories. The
+    // January First Saturday is ruled out: 6 of them are left.
+    const state = normalizeState(argo, { events: { "fs-jan": { intent: "no" } } });
+    const f = forecast(argo, state, "2026-12-16");
+    const wings = f.tiers.at(-1)!;
+    expect(wings.inPerson.find((p) => p.bountiesPerDay === 4)!.needed).toEqual([
+      {
+        tokens: 2500,
+        count: 4,
+        available: 6,
+        categories: [
+          { category: "first-saturday", count: 3 },
+          { category: "shard-storm", count: 3 },
+        ],
+      },
+    ]);
+  });
+
   it("explains a total above the free maximum with paid bounties", () => {
     // Up to 25 October: 25 * 60 = 1,500 from free bounties + 12,500 from
     // events = 14,000. 1,000 more need 25 days of paid bounties (+40).

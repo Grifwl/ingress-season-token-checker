@@ -692,10 +692,19 @@ export class SeriesPage {
     const prefix = esc(t.inPersonPrefix(p.bountiesPerDay, p.cost ? ` (${costText(p.cost)})` : ""));
     if (p.needed === null) return `${prefix} ${esc(t.inPersonImpossible)}`;
     if (p.needed.length === 0) return `${prefix} ${esc(t.inPersonNone)}`;
-    const list = p.needed.map(({ category, count }) => {
-      const cat = this.config.categories.find((c) => c.id === category);
-      const label = cat ? tx(count === 1 ? cat.label : cat.pluralLabel) : category;
-      return `<strong>${count} ${esc(label)}</strong>`;
+    // One phrase per group of interchangeable events ("4 of the 7 in-person
+    // events left (First Saturdays and Shard Storms)"). Their value is only
+    // shown when there are several groups, to tell them apart.
+    const groups = p.needed;
+    const list = groups.map((group) => {
+      const labels = group.categories.map(({ category, count }) => {
+        const cat = this.config.categories.find((c) => c.id === category);
+        return esc(cat ? tx(count === 1 ? cat.label : cat.pluralLabel) : category);
+      });
+      const cats = joinList(labels) + (groups.length > 1 ? esc(t.inPersonGroupTokens(fmt(group.tokens))) : "");
+      if (group.available === 1) return t.inPersonGroupOnly(cats);
+      if (group.count === group.available) return t.inPersonGroupAll(group.count, cats);
+      return t.inPersonGroupSome(group.count, group.available, cats);
     });
     return `${prefix} ${t.inPersonNeeded(joinList(list))}`;
   }
