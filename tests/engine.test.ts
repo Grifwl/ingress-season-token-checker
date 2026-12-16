@@ -298,15 +298,16 @@ describe("forecast", () => {
   it("rounds the projection down to whole token steps", () => {
     // 1,880 bounty tokens over 36 days = 52.2 a day; 56 more days (today
     // included) add 2,924.4, rounded down to 2,920. The remaining global
-    // and Dispatch events are committed by default (8,000 + 2,000).
+    // and Dispatch events are committed by default (8,000 + 2,000), and so
+    // are the November and December Second Sundays (40 + 40).
     const state = normalizeState(cygnus, {
       currentTokens: 1880,
       bountiesToday: 0,
       events: { "global-battles": { intent: "no" }, "noise-floor": { intent: "no" }, "leonids": { intent: "no" } },
     });
     const f = forecast(cygnus, state, "2026-11-06");
-    expect(f.committedRemaining).toEqual({ min: 10000, max: 10000 });
-    expect(f.projection).toEqual({ min: 14800, max: 14800 });
+    expect(f.committedRemaining).toEqual({ min: 10080, max: 10080 });
+    expect(f.projection).toEqual({ min: 14880, max: 14880 });
   });
 
   it("plans the in-person events needed before the season starts", () => {
