@@ -347,7 +347,11 @@ export class SeriesPage {
       const tokens = a.bounties.map(fmt).join(" + ");
       detail = stage
         ? t.stageDetail(a.reward > 0 ? `${tokens} + ${fmt(a.reward)}` : tokens)
-        : t.detailedAssignment(tokens, fmt(a.reward), a.required, a.bounties.length);
+        : a.reward > 0
+          ? t.detailedAssignment(tokens, fmt(a.reward), a.required, a.bounties.length)
+          : // Without a completion reward (e.g. Second Sunday) a "+ 0"
+            // would only be noise.
+            t.detailedAssignmentNoReward(tokens, a.required, a.bounties.length);
       // A completed assignment with bounties still undone gets a second
       // option to say it was closed (its reward claimed), which forfeits
       // the missing bounties. Once the next assignment is started it must

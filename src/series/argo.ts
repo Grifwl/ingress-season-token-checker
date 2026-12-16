@@ -1,4 +1,4 @@
-import { oneDayEvents } from "./helpers";
+import { oneDayEvents, secondSundays } from "./helpers";
 import type { EventConfig, LocalizedText, SeriesConfig } from "./types";
 
 /**
@@ -89,6 +89,7 @@ export const argo: SeriesConfig = {
   },
   categories: [
     { id: "first-saturday", label: "First Saturday", pluralLabel: "First Saturdays" },
+    { id: "second-sunday", label: "Second Sunday", pluralLabel: "Second Sundays" },
     { id: "shard-storm", label: "Shard Storm", pluralLabel: "Shard Storms" },
     {
       id: "global-op",
@@ -117,6 +118,25 @@ export const argo: SeriesConfig = {
         ["feb", "February", "febrero", "2027-02-06"],
         ["mar", "March", "marzo", "2027-03-06"],
         ["apr", "April", "abril", "2027-04-03"],
+      ],
+    ),
+
+    // Second Sundays: UNCONFIRMED. The announcement does not list them, so
+    // they are assumed to grant tokens as in Cygnus (4 bounties of 10
+    // tokens each). Drop the note once one is seen granting Argo Tokens.
+    ...secondSundays(
+      {
+        category: "second-sunday",
+        notes: {
+          en: "Unconfirmed: assumed to grant tokens as in Cygnus, since the season announcement does not mention it.",
+          es: "Sin confirmar: se da por hecho que da tokens como en Cygnus, ya que el anuncio de la temporada no lo menciona.",
+        },
+      },
+      [
+        ["jan", "January", "enero", "2027-01-10"],
+        ["feb", "February", "febrero", "2027-02-14"],
+        ["mar", "March", "marzo", "2027-03-14"],
+        ["apr", "April", "abril", "2027-04-11"],
       ],
     ),
 
