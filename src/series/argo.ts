@@ -54,9 +54,9 @@ export const argo: SeriesConfig = {
     },
   ],
   dailyBounties: {
-    // 4 free bounties, as always, plus 4 paid ones (see below). The
-    // announcement confirms 10 tokens per bounty and per milestone; the
-    // milestones themselves (2nd and 4th bounty) are those of Cygnus.
+    // 4 free bounties, as always, plus 4 paid ones. Every bounty, paid ones
+    // included, and every milestone (2nd and 4th bounty) grants 10 tokens,
+    // as seen in the game on 1 January 2027.
     bountyTokens: [10, 10, 10, 10, 10, 10, 10, 10],
     milestones: [
       { afterBounties: 2, tokens: 10 },
@@ -64,11 +64,8 @@ export const argo: SeriesConfig = {
     ],
     relaxedCount: 3,
     freeCount: 4,
-    // UNCONFIRMED: whether the 4 paid bounties stay in the store and, if
-    // so, grant Argo Tokens (and at which prices they are unlocked) can
-    // only be checked once the season starts. Until then they
-    // are copied from Cygnus. Once confirmed, update them if needed and
-    // drop `paidProvisional`.
+    // Prices of the unlock packs as seen in the game store on 1 January
+    // 2027. The CMU and C.O.R.E. prices in euros are those of Cygnus.
     unlockPricing: {
       packs: [
         { days: 1, cmu: 1500 },
@@ -85,7 +82,6 @@ export const argo: SeriesConfig = {
       ],
       core: { cmu: 10000, eur: 9.99 },
     },
-    paidProvisional: true,
   },
   categories: [
     { id: "first-saturday", label: "First Saturday", pluralLabel: "First Saturdays" },
